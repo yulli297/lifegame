@@ -297,6 +297,11 @@ body{-webkit-text-stroke:.25px currentColor}
 .choice{font-size:19.5px;line-height:1.35}
 .choices.many .choice{font-size:16.5px}
 .choice .jd{font-size:15px}
+.choices.many.dense{gap:7px}
+.choices.many.dense .choice{padding:6px 8px;gap:7px;font-size:14.5px;line-height:1.2;border-width:2.5px;border-radius:13px;box-shadow:0 3px 0 var(--ink)}
+.choices.many.dense .choice .k{width:24px;height:24px;font-size:13.5px}
+.choices.many.dense .choice .jn{font-size:15.5px;line-height:1.15}
+.choices.many.dense .choice .jd{font-size:13px;line-height:1.2;margin-top:1px}
 .who .ag{font-size:15px}
 .sub{font-size:17px}
 .bubble{font-size:21px}
@@ -475,6 +480,7 @@ document.addEventListener('keydown', e => {
 
 /* ---------- 상단 상태 표시줄 ---------- */
 function jobName() {
+  if (S.retired) return '자유로운 휴식';
   const k = S.careerKey;
   if (!k) return S.stage >= 2 ? '' : '학생';
   if (k === 'jobless') return '구직 중';
@@ -602,7 +608,7 @@ function showEvent() {
   const ch = G.getChoices(S, ev);
   view(hud(true) + '<div class="main" style="margin-top:22px"><div class="panel ecard deal t-' + ev.type + (ch.length > 4 ? ' narrow' : '') + '"><div class="ribbon">' + (ev.star ? RIBBON.star : (RIBBON[ev.type] || RIBBON.pool)) + '</div>' + img(ev.img) +
     '<div class="ebody"><div class="etitle">' + esc(ev.title) + '</div><p class="etext">' + esc(ev.text) + '</p></div></div>' +
-    '<div class="col" style="flex:1;padding-left:' + (ch.length > 4 ? 8 : 26) + 'px"><div class="choices' + (ch.length > 4 ? ' many' : '') + '">' +
+    '<div class="col" style="flex:1;padding-left:' + (ch.length > 4 ? 8 : 26) + 'px"><div class="choices' + (ch.length > 4 ? ' many' : '') + (ch.length > 6 ? ' dense' : '') + '">' +
     ch.map((c, i) => c.locked
       ? '<button class="choice locked" disabled><span class="k">🔒</span><span>' + choiceText(c.t) + '<span class="lw">' + esc(c.why) + '</span></span></button>'
       : '<button class="choice ' + (c.rec ? 'rec' : '') + (c.from ? ' open' : '') + '" onclick="pick(' + i + ',this)"><span class="k">' + (c.rec ? '🌱' : (c.from ? '💫' : (i + 1))) + '</span><span>' + (c.rec ? '<span class="rt">마음의 소리</span>' : '') + (c.from ? '<span class="ot">' + esc(c.from) + '</span>' : '') + choiceText(c.t) + '</span></button>').join('') +
