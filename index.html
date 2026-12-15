@@ -344,7 +344,7 @@ textarea{font-size:17px}
 <div id="shot"></div>
 
 <script src="html2canvas.min.js"></script>
-<script src="game.js"></script>
+<script src="game.js?v=20261215"></script>
 <script>
 const G = window.LifeGame;
 if(!G){document.body.innerHTML='<div style="padding:24px;font:16px sans-serif;line-height:1.7;background:#fff">⚠ game.js 파일을 불러오지 못했어요.<br>index.html과 <b>같은 폴더</b>에 game.js(소문자)가 올라가 있는지 확인해 주세요.</div>';throw new Error('game.js not loaded');}
@@ -455,6 +455,7 @@ function setSel(i) {
   cs.forEach((c, k) => c.classList.toggle('sel', k === sel)); SFX.move();
 }
 function pad(k) {
+  if (busy && !HOW.open) return;
   if (HOW.open && (k === 'up' || k === 'down')) { howGo(k === 'up' ? -1 : 1); return; }
   const cs = document.querySelectorAll('.choice:not([disabled])');
   if (k === 'up' || k === 'down') {
@@ -469,6 +470,7 @@ function pad(k) {
 }
 document.addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') { if (e.key === 'Enter' && e.target.id === 'nick') startNew(); return; }
+  if (busy && !HOW.open) return;
   const n = parseInt(e.key, 10);
   if (n >= 1 && n <= 9) { const b = document.querySelectorAll('.choice')[n - 1]; if (b && !b.disabled) b.click(); return; }
   if (HOW.open && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); howGo(e.key === 'ArrowLeft' ? -1 : 1); return; }
@@ -543,6 +545,7 @@ function showHowTo(page, then) {
   SFX.card();
 }
 function openHelp() {
+  if (busy && !HOW.open) return;
   if (HOW.open) return howDone();
   const back = { html: $('app').innerHTML, cls: $('lcd').className };
   showHowTo(0, () => {
@@ -556,7 +559,7 @@ function howDone() { try { localStorage.setItem(HOW_KEY, '1'); } catch (e) {} HO
 
 /* ---------- 타이틀 ---------- */
 function showStart() {
-  theme('title');
+  busy = false; theme('title');
   const sv = loadSave(), dex = getDex();
   const resumeBtn = sv && sv.phase !== 'card' ? '<button class="btn small" onclick="resume()">💾 이어하기 · ' + esc(sv.name) + ' (' + G.STAGES[sv.stage].name + (sv.mode === 'long' ? ' · 길게' : '') + ')</button>' : '';
   const dexHtml = END_ORDER.map(k => { const on = dex.indexOf(k) >= 0; return '<div class="dexi ' + (on ? '' : 'lock') + '"><span class="e">' + (on ? END_ICON[k] : '❔') + '</span>' + (on ? esc(G.ENDINGS[k].title) : '???') + '</div>'; }).join('');
@@ -588,7 +591,7 @@ function resume() {
   ({ birth: showBirth, play: showEvent, summary: () => showSummary(S.summary), ending: showEnding, reflect: showReflect, card: showCard }[S.phase] || showEvent)();
 }
 function showBirth() {
-  theme('st0');
+  busy = false; theme('st0');
   const t = S.talent ? '<div class="gift"><b>🎁 작은 선물을 받았어요!</b><br>' + esc(G.TALENT[S.talent]) + '</div>' : '<p class="sub">아직 어떤 모습이 될지 아무도 몰라요.<br>작은 가능성을 품고 태어났어요.</p>';
   view('<div class="main" style="margin:0"><div class="pic deal">' + img(S.talent ? 'birth_gift' : 'birth') + '</div>' +
     '<div class="col" style="flex:1;justify-content:center;text-align:center"><div class="big" style="font-size:44px">GAME START!</div><div class="smw" style="margin-bottom:16px">플레이어 ' + esc(S.name) + ' 등장</div>' +
@@ -597,7 +600,7 @@ function showBirth() {
     '<button class="btn go" onclick="beginPlay()">첫 번째 칸으로</button></div></div></div>');
   if (S.talent) setTimeout(() => { SFX.boom(); confetti(60); }, 300);
 }
-function beginPlay() { SFX.click(); S.phase = 'play'; save(); showEvent(); }
+function beginPlay() { if (busy) return; busy = true; SFX.click(); S.phase = 'play'; save(); showEvent(); }
 
 /* ---------- 이벤트 ---------- */
 function showEvent() {
@@ -629,7 +632,7 @@ function showResult(out) {
   save(); busy = false;
   view(hud(true, true) + '<div class="main" style="margin-top:20px"><div class="reswrap">' +
     '<div class="panel picked-card deal ' + (out.lucky || out.success ? 'win' : '') + '">' + (out.lucky || out.success ? '' : '<div class="stamp">' + (out.tried && !out.banner ? '다음 기회에!' : '선택 완료') + '</div>') + '<div><span class="tag">내 선택</span></div><div class="txt">' + esc(out.choice) + '</div></div>' +
-    '<div class="rright">' + (out.newJob ? '<div class="jackpot">💼 취업 성공! 이제 ' + esc(out.newJob) + '</div>' : '') + (out.banner ? '<div class="jackpot"' + (out.success ? '' : ' style="color:#fff;font-size:28px"') + '>' + esc(out.banner) + '</div>' : (out.lucky ? '<div class="jackpot">🎉 당첨! 🎉</div>' : (out.success ? '<div class="jackpot">🏆 도전 성공! 🏆</div>' : (out.tried ? '<div class="jackpot" style="color:#fff;font-size:28px">💪 아쉽지만 좋은 경험!</div>' : '')))) + '<div class="bubble deal">' + esc(out.text) + '</div>' +
+    '<div class="rright">' + (out.newJob && !out.banner ? '<div class="jackpot">💼 취업 성공! 이제 ' + esc(out.newJob) + '</div>' : '') + (out.banner ? '<div class="jackpot"' + (out.success ? '' : ' style="color:#fff;font-size:26px"') + '>' + esc(out.banner) + '</div>' : (out.lucky ? '<div class="jackpot">🎉 당첨! 🎉</div>' : (out.success ? '<div class="jackpot">🏆 도전 성공! 🏆</div>' : (out.tried ? '<div class="jackpot" style="color:#fff;font-size:28px">💪 아쉽지만 좋은 경험!</div>' : '')))) + '<div class="bubble deal">' + esc(out.text) + '</div>' +
     out.extra.map(x => '<div class="boom"><span class="bt">💫 부메랑!</span><span>' + esc(x) + '</span></div>').join('') +
     (out.unlockedBy ? '<div class="boom"><span class="bt">💫 이어진 선택</span><span>' + esc(out.unlockedBy) + '이었어요.</span></div>' : '') +
     (out.newTags || []).map(t => '<div class="memo"><b>🔖 기억될 선택</b><span>\'' + esc(t) + '\'이(가) 생겼어요. 앞으로의 선택에 영향을 줄 수 있어요.</span></div>').join('') +
@@ -640,9 +643,10 @@ function showResult(out) {
 function nextTurn() { if (busy) return; busy = true; SFX.click(); showEvent(); }
 
 /* ---------- 단계 클리어 ---------- */
-function stageEnd() { const sum = G.endStage(S); save(); showSummary(sum); }
+function stageEnd() { if (S.phase === 'summary') return; const sum = G.endStage(S); save(); showSummary(sum); }
 function showSummary(sum) {
-  theme('st' + S.stage);
+  if (!sum) return showEvent();
+  busy = false; theme('st' + S.stage);
   const from = S.stageStart || {};
   const stars = sum.bars.filter(b => b.v >= 40).length;
   const bars = sum.bars.map(b => {
@@ -662,11 +666,11 @@ function showSummary(sum) {
   }, 350);
   if (stars === 5) setTimeout(() => confetti(90), 1500);
 }
-function afterSummary() { SFX.click(); if (S.stage >= 4) showEnding(); else { G.beginStage(S); save(); showEvent(); } }
+function afterSummary() { if (busy) return; busy = true; SFX.click(); if (S.stage >= 4) showEnding(); else { G.beginStage(S); save(); showEvent(); } }
 
 /* ---------- 엔딩 / 성찰 / 결과 카드 ---------- */
 function showEnding() {
-  S.phase = 'ending'; save(); theme('end');
+  busy = false; S.phase = 'ending'; save(); theme('end');
   const e = G.ending(S);
   const isNew = addDex(e.key);
   const n = END_ORDER.indexOf(e.key) + 1;
@@ -679,7 +683,7 @@ function showEnding() {
   SFX.end(); setTimeout(() => confetti(140), 500);
 }
 function showReflect() {
-  S.phase = 'reflect'; save(); theme('end');
+  busy = false; S.phase = 'reflect'; save(); theme('end');
   view('<div class="main" style="margin:0"><div class="cleft" style="width:30%"><div class="endlbl">LAST QUEST</div><div class="endttl outline">내 인생<br>돌아보기</div><div class="smw" style="font-size:15px">생각을 짧게 적어 보세요.<br>결과 카드에 함께 들어가요.</div></div>' +
     '<div class="panel deal col" style="flex:1">' +
     G.REFLECT.map((q, i) => '<label class="q">Q' + (i + 1) + '. ' + esc(q) + '</label><textarea id="r' + i + '" maxlength="100" oninput="onR(' + i + ')">' + esc(S.reflect[i]) + '</textarea><div class="cnt" id="c' + i + '">' + S.reflect[i].length + '/100</div>').join('') +
@@ -698,7 +702,7 @@ function drawGraph(cv) {
     if (p.kind === 'end') {
       ctx.fillStyle = band[bi] || '#fff'; ctx.fillRect(x(start), T, x(i) - x(start), H - T - B);
       ctx.fillStyle = '#1F1B3D'; ctx.font = '22px Jua, sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(G.STAGES[bi].name, (x(start) + x(i)) / 2, H - 12);
+      if (G.STAGES[bi]) ctx.fillText(G.STAGES[bi].name, (x(start) + x(i)) / 2, H - 12);
       start = i; bi++;
     }
   });
@@ -728,7 +732,7 @@ function cardHtml(e) {
     '<div class="rfoot">인생 게임 · 나의 선택이 나의 인생이 된다 · ' + d.getFullYear() + '.' + (d.getMonth() + 1) + '.' + d.getDate() + '</div></div></div>';
 }
 function showCard() {
-  S.phase = 'card'; save(); theme('end');
+  busy = false; S.phase = 'card'; save(); theme('end');
   const e = G.ending(S);
   view('<div class="main" style="margin:0"><div class="cleft" style="width:34%"><div class="endlbl">RESULT</div><div class="endttl outline" style="font-size:34px">' + (END_ICON[e.key] || '') + ' ' + esc(e.title) + '</div>' +
     '<div class="smw" style="font-size:14px">오른쪽 카드를 위아래로 넘겨 보세요 (십자키 ▲▼)</div>' +
