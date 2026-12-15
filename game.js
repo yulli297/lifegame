@@ -15,13 +15,13 @@ const STAGES = [
   { name: '노년기', range: [60, 85] }
 ];
 const PLANS = [
-  ['m:c_kinder', 'm:c_start', 'p1', 'p2', 'p3'],
+  ['m:c_kinder', 'm:c_start', 'p1', 'p12', 'p2', 'p3'],
   ['m:t_mid', 'p1', 'm:t_after', 'p2', 'm:t_high', 'p3'],
   ['m:y_path'],
-  ['j', 'p1', 'chk:m_love', 'chk:star_early', 'm:m_lotto', 'j', 'j', 'chk:star', 'p23', 'j'],
+  ['j', 'p1', 'chk:m_love', 'chk:star_early', 'm:m_lotto', 'j', 'p23', 'chk:star', 'j'],
   ['j', 'm:o_second', 'p1', 'p2', 'm:o_look', 'm:o_final']
 ];
-const PLAN_LEN = [5, 6, 6, 7, 6];
+const PLAN_LEN = [6, 6, 6, 6, 6];
 // 비슷한 느낌의 카드 묶음: 한 판에 묶음에서 한 장만 나와요
 const DUPS = [['c_allowance', 'c_allow'], ['t_money', 't_limited'], ['t_volunteer', 't_volunteer2'], ['y_health', 'y_checkup'], ['y_friend', 'y_friend2'], ['y_money', 'y_payday'], ['m_check_bad', 'm_warn'], ['m_saving', 'm_unexp']];
 const DUP_OF = {}; DUPS.forEach(g => g.forEach(id => { DUP_OF[id] = g; }));
@@ -866,14 +866,14 @@ E('tch_m4', 3, 'job', '학부모 상담 주간', '상담 주간이에요. 부모
 ], { job: 'teacher' }),
 
 /* ===== 결혼 · 가정 (관계를 잘 가꿔 온 경우에만) ===== */
-E('y_love', 2, 'special', '함께 걷고 싶은 사람', '오랫동안 곁에서 마음을 나눠 온 사람이 있어요. 서로를 아끼는 마음이 깊어져 함께 가정을 꾸리자는 이야기가 나왔어요.', [
-  c('함께 걸어가기로 약속한다', { hap: 6, rel: 6, mo: -3 }, '가족과 친구들의 축하 속에 새로운 가정을 꾸렸어요.', { tag: ['결혼', '자녀'], k: '사랑하는 사람과 가정을 꾸렸어요'  }),
-  c('서로의 꿈을 응원하며 조금 더 천천히 생각해 본다', { hap: 2, rel: 2, kn: 1 }, '서두르지 않고 각자의 길을 걸으며 마음을 지켜 가기로 했어요.', { tag: ['천천히'] }),
-  c('지금은 나만의 삶을 가꾸는 데 집중한다', { hap: 3, kn: 2 }, '나만의 속도로 걷는 삶도 충분히 빛났어요.', { k: '나만의 삶을 가꾸기로 했어요' })
+E('y_love', 2, 'special', '결혼에 대한 선택', '오랫동안 마음을 나눠 온 사람이 있어요. 앞으로의 삶을 어떻게 그려 갈지 결정할 때가 되었어요.', [
+  c('결혼한다 — 사랑하는 사람과 함께 가정을 꾸린다', { hap: 6, rel: 6, mo: -3 }, '가족과 친구들의 축하 속에 새로운 가정을 꾸렸어요.', { tag: ['결혼', '자녀'], k: '결혼해 새로운 가정을 꾸렸어요' }),
+  c('아직은 천천히 생각해 본다 — 시간을 두고 나중에 결정한다', { hap: 3, rel: 3, kn: 1 }, '서두르지 않고 각자의 길을 걸으며 천천히 생각해 보기로 했어요.', { tag: ['천천히'] }),
+  c('결혼하지 않는다 — 나만의 삶을 자유롭게 가꾸며 살아간다', { hap: 5, kn: 3, mo: 3 }, '결혼하지 않고 나만의 속도로 걷는 삶도 충분히 빛났어요.', { k: '결혼하지 않고 나만의 삶을 가꾸기로 했어요' })
 ], { love: true }),
-E('m_love', 3, 'special', '다시 찾아온 이야기', '천천히 마음을 키워 온 사람과 다시 미래를 이야기하게 되었어요.', [
-  c('이제는 함께 가정을 꾸리기로 한다', { hap: 6, rel: 6, mo: -3 }, '조금 늦었지만 그래서 더 단단한 가정을 꾸렸어요.', { tag: ['결혼', '자녀'], rm: ['천천히'], k: '천천히 키운 마음으로 가정을 꾸렸어요' }),
-  c('지금처럼 서로 응원하는 사이로 지낸다', { hap: 3, rel: 3 }, '서로의 든든한 응원군으로 오래 곁에 있기로 했어요.', { rm: ['천천히'] })
+E('m_love', 3, 'special', '다시 찾아온 결혼 이야기', '청년기에 천천히 생각해 보기로 했던 사람과 다시 미래를 이야기하게 되었어요.', [
+  c('결혼한다 — 이제는 함께 가정을 꾸린다', { hap: 6, rel: 6, mo: -3 }, '조금 늦었지만 그래서 더 단단한 가정을 꾸렸어요.', { tag: ['결혼', '자녀'], rm: ['천천히'], k: '천천히 고민한 끝에 결혼해 가정을 꾸렸어요' }),
+  c('결혼하지 않는다 — 각자의 삶을 존중하며 응원하는 사이로 지낸다', { hap: 5, rel: 4, mo: 2 }, '결혼하지 않고도 서로의 든든한 응원군으로 오래 곁에 있기로 했어요.', { rm: ['천천히'], k: '결혼하지 않고 서로를 응원하며 살아가기로 했어요' })
 ], { love: true }),
 E('o_kids', 4, 'special', '다 자란 아이가 찾아온 날', '어른이 된 아이가 찾아왔어요. "그동안 고생 많으셨어요" 하며 작은 선물과 봉투를 건네요.', [
   c('고맙게 받고 함께 여행을 떠난다', { mo: 8, hap: 6, rel: 5 }, '함께 걷는 여행길에서 아이의 어린 시절이 떠올랐어요.', { src: 'boom', bump: [{ tag: '가족시간', fx: { rel: 3 }, r: '어릴 때부터 함께 보낸 시간이 지금의 끈끈함이 되었어요.' }], k: '다 자란 아이와 함께 여행을 떠났어요' }),
@@ -1485,6 +1485,10 @@ function insertPoolSlot(S, slot) {
       return;
     }
   }
+  if (S.stage === 2) {
+    const lv = S.queue.indexOf('m:y_love');
+    if (lv >= 0) { S.queue.splice(lv, 0, slot); return; }
+  }
   S.queue.push(slot);
 }
 G.DUPS = DUPS;
@@ -1509,9 +1513,8 @@ G.nextEvent = function (S) {
   if (S.curId) return EV[S.curId];
   for (;;) {
     if (!S.queue.length) {
-      if (S.stage === 2 && !S.loveDone && S.st.rel >= CFG.loveRel) {
+      if (S.stage === 2 && !S.loveDone && !S.used.y_love) {
         S.loveDone = true; S.queue.push('m:y_love'); S.len++;
-        S.links.push({ seed: '소중히 가꿔 온 관계', fruit: EV.y_love.title });
         continue;
       }
       if (S.stage === 3 && has(S, '자녀') && !S.childDone && S.st.rel >= CFG.childRel) {
@@ -1536,7 +1539,7 @@ G.nextEvent = function (S) {
     const q = S.queue.shift();
     let ev = null;
     if (q === 'chk:m_love') {
-      if (S.stage === 3 && has(S, '천천히') && !has(S, '결혼') && !S.used.m_love && S.st.rel >= CFG.loveRel) {
+      if (S.stage === 3 && has(S, '천천히') && !has(S, '결혼') && !S.used.m_love) {
         ev = EV.m_love; S.len++;
       } else continue;
     } else if (q === 'chk:star_early') {
@@ -1699,13 +1702,13 @@ G.choose = function (S, ev, idx) {
         if (S.mode === 'long') {
           const c = countPoolByEra(S);
           const q = nextCareer === 'jobless'
-            ? ['j'].concat(rep('p1', c[1]), ['j'], rep('p2', c[2]), rep('p3', c[3]))
-            : ['j'].concat(rep('p1', c[1]), ['j'], rep('p2', c[2]), ['j'], rep('p3', c[3]));
+            ? ['j'].concat(rep('p1', c[1]), ['j'], rep('p2', c[2]), rep('p3', c[3]), ['m:y_love'])
+            : ['j'].concat(rep('p1', c[1]), ['j'], rep('p2', c[2]), ['j'], rep('p3', c[3]), ['m:y_love']);
           S.queue = S.queue.concat(q); S.len = S.idx + 1 + countReal(S.queue);
         } else {
           const q = nextCareer === 'jobless'
-            ? ['j', 'p1', 'j', 'p2', 'p3']
-            : ['j', 'p1', 'j', 'p23', 'j'];
+            ? ['j', 'p1', 'j', 'p23', 'm:y_love']
+            : ['j', 'p12', 'j', 'j', 'm:y_love'];
           S.queue = S.queue.concat(q);
           S.len = S.idx + 1 + countReal(S.queue);
         }
@@ -1776,7 +1779,7 @@ G.beginStage = function (S) {
   S.queue = PLANS[S.stage].slice(); S.phase = 'play'; S.summary = null;
   if (S.mode === 'long') buildLong(S);
   S.len = countReal(S.queue);
-  if (S.stage === 3 && has(S, '천천히') && !has(S, '결혼') && !S.used.m_love && S.st.rel >= CFG.loveRel) {
+  if (S.stage === 3 && has(S, '천천히') && !has(S, '결혼') && !S.used.m_love) {
     S.queue.unshift('m:m_love'); S.len++;
   }
   if (S.later && S.later.length) { S.later.forEach(id => { S.queue.unshift('m:' + id); S.len++; }); S.later = []; }
