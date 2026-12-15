@@ -15,13 +15,13 @@ const STAGES = [
   { name: '노년기', range: [60, 85] }
 ];
 const PLANS = [
-  ['m:c_start', 'p', 'p', 'p'],
-  ['m:t_mid', 'm:t_after', 'm:t_high', 'p', 'p'],
+  ['m:c_kinder', 'm:c_start', 'p1', 'p2', 'p3'],
+  ['m:t_mid', 'p1', 'm:t_after', 'p2', 'm:t_high', 'p3'],
   ['m:y_path'],
-  ['j', 'p', 'm:m_lotto', 'j', 'j', 'j'],
-  ['j', 'p', 'm:o_second', 'p', 'm:o_look', 'm:o_final']
+  ['j', 'p1', 'chk:m_love', 'chk:star_early', 'm:m_lotto', 'j', 'j', 'chk:star', 'p23', 'j'],
+  ['j', 'm:o_second', 'p1', 'p2', 'm:o_look', 'm:o_final']
 ];
-const PLAN_LEN = [4, 5, 5, 6, 6];
+const PLAN_LEN = [5, 6, 6, 7, 6];
 // 비슷한 느낌의 카드 묶음: 한 판에 묶음에서 한 장만 나와요
 const DUPS = [['c_allowance', 'c_allow'], ['t_money', 't_limited'], ['t_volunteer', 't_volunteer2'], ['y_health', 'y_checkup'], ['y_friend', 'y_friend2'], ['y_money', 'y_payday'], ['m_check_bad', 'm_warn'], ['m_saving', 'm_unexp']];
 const DUP_OF = {}; DUPS.forEach(g => g.forEach(id => { DUP_OF[id] = g; }));
@@ -246,7 +246,7 @@ E('t_luck', 1, 'pool', '뜻밖의 만남', '학교에 특별 강연을 하러 �
   c('친구들에게도 이야기를 전해 준다', { rel: 6, hap: 4 }, '우연한 행운이 친구들과 함께 나눌수록 커졌어요.', { src: 'luck', sc: { social: 1 } }),
   c('소중히 마음에 새기고 더 열심히 한다', { kn: 5, hap: 5 }, '짧은 칭찬 한마디가 오래도록 힘이 되었어요.', { src: 'luck', tag: ['성실'] })
 ]),
-E('y_luck', 2, 'pool', '길에서 만난 은사님', '출근길에 우연히 오래전 지혜 선생님을 만났어요. 반갑게 인사를 나누었어요.', [
+E('y_luck', 2, 'pool', '길에서 만난 은사님', '바쁜 아침 길에서 우연히 오래전 지혜 선생님을 만났어요. 반갑게 인사를 나누었어요.', [
   c('근처 카페에서 이야기를 나눈다', { rel: 7, hap: 5, mo: -1 }, '선생님의 따뜻한 말씀에 마음이 환해졌어요.', { src: 'luck' }),
   c('요즘 고민을 털어놓고 조언을 구한다', { kn: 6, hap: 4, rel: 3 }, '선생님의 한마디가 오래 묵은 고민을 풀어 주었어요.', { src: 'luck' }),
   c('연락처를 주고받고 가끔 안부를 전한다', { rel: 6, hap: 3 }, '오랜 인연이 다시 이어졌어요.', { src: 'luck' })
@@ -644,11 +644,11 @@ E('c_allow', 0, 'pool', '첫 용돈 기입장', '부모님이 용돈 기입장�
   c('사고 싶은 걸 바로바로 산다', { hap: 5, mo: -4 }, '즐거웠지만 월말에는 지갑이 텅 비었어요.', { tag: ['충동소비'] }),
   c('반은 저금하고 반은 친구 생일 선물에 쓴다', { rel: 3, mo: 2, hap: 1 }, '선물을 받은 친구의 환한 얼굴이 오래 기억에 남았어요.')
 ]),
-E('c_kinder', 0, 'pool', '일곱 살의 기억', '부모님이 두 유치원을 둘러보시고 "너는 어디가 좋아?" 하고 물어보셨던 날이 떠올라요.', [
+E('c_kinder', 0, 'must', '일곱 살, 유치원 고르기', '일곱 살이 되었어요. 부모님이 여러 유치원을 둘러보시고 "너는 어디가 좋아?" 하고 물어보셨어요.', [
   c('영어로 노래하고 노는 영어 유치원', { kn: 5, hap: 1, mo: -4 }, '영어 노래를 흥얼거리는 아이가 되었어요. 학비는 조금 부담이 되었어요.', { tag: ['외국어'], acad: true }),
   c('매일 숲에서 뛰노는 숲 유치원', { hp: 5, hap: 4, mo: -1 }, '나뭇잎과 개구리가 친구가 된 시간이었어요.', { tag: ['자연'] }),
-  c('집 앞 동네 유치원, 동네 친구들과 함께', { rel: 5, hap: 3 }, '지금도 길에서 만나면 반가운 동네 친구들이 생겼어요.', { tag: ['동네친구'] })
-], { w: 6 }),
+  c('집 앞 동네 유치원, 동네 친구들과 함께', { rel: 5, hap: 3 }, '동네 놀이터에서 매일 함께 노는 친한 친구들이 생겼어요.', { tag: ['동네친구'] })
+]),
 E('c_weekend', 0, 'pool', '주말 나들이', '부모님이 "이번 주말에 어디 가 볼까?" 하고 물어보셨어요.', [
   c('과학관 어린이 실험 교실', { kn: 5, hap: 2, mo: -1 }, '"왜 그럴까?" 궁금한 게 점점 많아졌어요.', { tag: ['호기심'] }),
   c('미술관 어린이 그림 교실', { hap: 5, kn: 1, mo: -1 }, '내 그림이 벽에 걸려 어깨가 으쓱했어요.', { tag: ['예술'] }),
@@ -678,7 +678,7 @@ E('c_busy', 0, 'pool', '너무 바쁜 하루', '학원을 마치고 나면 저�
   c('꾹 참고 다 다닌다', { kn: 5, hp: -4, hap: -4 }, '배운 건 많았지만 밤늦게까지 숙제하는 날이 늘었어요.', { tag: ['밤샘습관'] }),
   c('하나를 줄이고 그 시간에 친구와 논다', { rel: 5, hap: 5, kn: -1 }, '오랜만에 친구와 실컷 웃었어요.', { tag: ['동네친구'] })
 ], { need: ['바쁜아이'] }),
-E('c_vacation', 0, 'pool', '여름방학', '기다리던 여름방학이 시작됐어요. 무엇을 하며 보낼까요?', [
+E('c_vacation', 0, 'pool', '여름방학', '어느덧 초등학생의 마지막 여름방학이 시작됐어요. 무엇을 하며 보낼까요?', [
   c('도서관에서 읽고 싶던 책을 실컷 읽는다', { kn: 6, hap: 1, hp: -1 }, '책 속 세상을 여행한 방학이었어요.', { sc: { study: 1 }, tag: ['독서', '호기심'] }),
   c('가족과 캠핑을 떠난다', { rel: 4, hap: 4, hp: 2, mo: -2 }, '별을 보며 나눈 이야기가 가장 큰 추억이 되었어요.', { tag: ['가족시간'] }),
   c('하루 종일 게임만 한다', { hap: 4, hp: -2, kn: -3 }, '재미있었지만 개학 날 숙제가 산더미였어요.')
@@ -770,8 +770,8 @@ E('x_bill', 4, 'special', '미뤄 둔 몸의 청구서', '그때 미뤄 둔 몸�
   c('가족과 친구들의 도움을 받으며 치료한다', { mo: -8, hp: 4, rel: 4 }, '곁에서 함께해 준 사람들 덕분에 힘든 시간을 견뎠어요.', { rm: ['참은병'], src: 'boom' }),
   c('치료를 미루고 그냥 지낸다', { hp: -8, hap: -4 }, '몸은 점점 더 힘들어졌어요.', { rm: ['참은병'], src: 'boom' })
 ]),
-E('o_second', 4, 'must', '인생 2막', '일을 마무리할 때가 다가왔어요. 남은 시간을 어떻게 보낼까요?', [
-  c('익숙한 일을 조금 더 이어 간다', { mo: 5, kn: 2, hap: -1 }, '손에 익은 일이라 마음 편히 할 수 있었어요.'),
+E('o_second', 4, 'must', '인생 2막', '오랜 일을 마무리하고 새로운 시간이 열렸어요. 남은 시간을 어떻게 보낼까요?', [
+  c('경험을 살려 가볍게 일을 조금 더 이어 간다', { mo: 5, kn: 2, hap: -1 }, '손에 익은 일이라 마음 편히 할 수 있었어요.'),
   c('모아 둔 돈으로 새로운 꿈에 도전한다', { mo: -10, hap: 10, kn: 3 }, '오래 꿈꾸던 작은 카페를 열었어요. 서툴지만 매일이 설렜어요.', { tag: ['새도전'], k: '모아 둔 돈으로 인생 2막에 도전했어요', bump: [{ tag: '절약', fx: { mo: 8, hap: 2 }, r: '어릴 때부터 차곡차곡 모은 돈이 든든한 밑천이 되었어요.' }, { tag: '다른꿈', fx: { hap: 4, kn: 2 }, r: '중년기에 오래 품고 준비해 둔 꿈이라 시작이 훨씬 든든했어요.' }, { tag: '충동소비', fx: { hap: -3 }, r: '모아 둔 돈이 부족해 시작이 빠듯했어요.' }] , blockTag: '충동소비', unless: '절약', blockWhy: '모아 둔 돈이 없어 새로 시작할 밑천이 없어요.' }),
   c('배우고 싶던 공부와 여행을 시작한다', { kn: 6, hap: 6, mo: -5 }, '새로운 것을 배우고 새로운 곳을 보며 다시 설렜어요.', { k: '인생 2막에 공부와 여행을 시작했어요' , blockTag: '참은병', blockWhy: '몸을 돌보지 않고 버텨 온 탓에 먼 여행은 무리예요.', unless: '건강관리' }),
   c('이웃과 아이들을 위한 봉사를 시작한다', { rel: 8, hap: 5, mo: -2 }, '나눔으로 채우는 하루하루가 따뜻했어요.', { k: '인생 2막을 나눔으로 채웠어요', bump: [{ tag: '친구돕기', fx: { rel: 2 }, r: '평생 남을 돕던 마음이 자연스럽게 이어졌어요.' }] }),
@@ -1199,7 +1199,53 @@ const GOOD = {
   dip_3: [0, 1], dip_m4: [0, 1], dip_m5: [0, 1], inv_3: [0, 1], inv_m4: [0, 1], tch_3: [0, 1], tch_m4: [0, 1],
   crt_1: [0, 2], crt_2: [0, 2], crt_3: [0, 2], crt_m1: [0, 2], crt_m2: [0, 2], crt_m3: [0, 1], crt_m4: [0, 2]
 };
-EVENTS.forEach(e => { EV[e.id] = e; if (!e.img) e.img = e.id; });
+const EVENT_ERA = {
+  // 아동기: 초등 저학년(1) → 중학년(2) → 고학년(3)
+  c_friend: 1, c_weekend: 1, c_allowance: 1, c_allow: 1, c_academy: 1, c_pet: 1,
+  c_show: 2, c_sports: 2, c_market: 2, c_game: 2, c_camp: 2, c_luck: 2,
+  c_piano: 3, c_busy: 3, c_chat: 3, c_econ: 3, c_vacation: 3,
+  // 청소년기: 중학교 전반(1) → 중학교 후반(2) → 고등학교(3)
+  t_newkid: 1, t_conflict: 1, t_health: 1, t_money: 1, t_limited: 1, t_piano: 1,
+  t_baseball: 2, t_relay: 2, t_audition: 2, t_phone: 2,
+  t_exam: 3, t_volunteer: 3, t_volunteer2: 3, t_exchange: 3, t_luck: 3, t_fail: 3, t_work: 3,
+  // 청년기: 20대 초(1) → 20대 중(2) → 20대 후~30대 초(3)
+  y_home: 1, y_plant: 1, y_payday: 1, y_luck: 1,
+  y_wlb: 2, y_travel: 2, y_health: 2, y_checkup: 2, y_friend2: 2, y_pet_adopt: 2,
+  y_money: 3, y_friend: 3, y_loan: 3, y_city: 3,
+  // 중년기: 30대 후~40대 초(1) → 40대 중~50대 초(2) → 50대 중~후반(3)
+  m_academy: 1, m_check_bad: 1, m_check_good: 1, m_neighbor: 1, m_hobby: 1, m_luck: 1,
+  m_family: 2, m_saving: 2, m_unexp: 2, m_help: 2, m_trust: 2, m_invest: 2, m_burnout: 2, m_ai: 2,
+  m_parents: 3, m_pet_old: 3, m_warn: 3, m_pivot: 3,
+  // 노년기: 60대 중~70대 초(1) → 70대 초~중반(2)
+  o_kiosk: 1, o_apart: 1,
+  o_park: 2, o_piano: 2
+};
+const MID_JOB_SEQ = {
+  of_m1: 1, of_m3: 2, of_m4: 3, of_m2: 4,
+  dr_m1: 1, dr_m2: 2, dr_m3: 3, dr_m4: 4,
+  ath_m4: 1, ath_m1: 2, ath_m2: 3, ath_m3: 4,
+  idol_m1: 1, idol_m2: 2, idol_m4: 3, idol_m3: 4,
+  dip_m2: 1, dip_m1: 2, dip_m4: 3, dip_m3: 4, dip_m5: 5,
+  inv_m1: 1, inv_m2: 2, inv_m4: 3, inv_m3: 4,
+  tch_m1: 1, tch_m4: 2, tch_m2: 3, tch_m3: 4,
+  crt_m1: 1, crt_m2: 2, crt_m4: 3, crt_m3: 4
+};
+const WORKING_IDS = { y_payday: 1, y_wlb: 1, y_travel: 1 };
+const EARLY_STAR_CAREERS = { athlete: 1, idol: 1 };
+const EVENT_AGE = {
+  c_kinder: 7, c_start: 8,
+  t_mid: 13, t_after: 15, t_high: 16,
+  y_path: 20, y_love: 33,
+  m_love: 36, m_lotto: 46, m_child: 53,
+  x_bill: 60, o_second: 63, o_second_result: 65, o_kids: 69, o_look: 79
+};
+EVENTS.forEach(e => {
+  EV[e.id] = e;
+  if (!e.img) e.img = e.id;
+  if (EVENT_ERA[e.id]) e.era = EVENT_ERA[e.id];
+  if (MID_JOB_SEQ[e.id] && !e.seq) e.seq = MID_JOB_SEQ[e.id];
+  if (WORKING_IDS[e.id]) e.working = true;
+});
 for (const id in GOOD) GOOD[id].forEach(i => { if (EV[id] && EV[id].choices[i]) EV[id].choices[i].g = 1; });
 EVENTS.forEach(e => { if (e.type === 'job') e.choices.forEach(x => { if (x.needTag) x.g = 1; }); });
 const STAR_OF = {}; EVENTS.forEach(e => { if (e.star) STAR_OF[e.job] = e.id; });
@@ -1221,7 +1267,7 @@ G.newState = function (name, mode) {
     st: { hp: 50, kn: 50, mo: 50, hap: 50, rel: 50 }, sc: { study: 0, sport: 0, art: 0, social: 0, econ: 0, care: 0 },
     tags: [], tagFrom: {}, blocked: [], careerKey: null, startCareer: null, used: {}, hist: [], imp: [], links: [],
     gain: { effort: 0, luck: 0, boom: 0, born: 0 }, crisis: null, crisisSeen: {}, crisisCount: 0,
-    talent: null, curId: null, curRec: 0, early: false, winShown: false, phase: 'birth', summary: null,
+    talent: null, curId: null, curRec: 0, curAge: STAGES[0].range[0], lastAge: STAGES[0].range[0], early: false, winShown: false, phase: 'birth', summary: null,
     reflect: ['', '', '']
   };
   if (G.rng() < CFG.talentChance) {
@@ -1229,12 +1275,52 @@ G.newState = function (name, mode) {
     S.talent = k; S.st[k] += CFG.talentBonus; S.gain.born += CFG.talentBonus;
   }
   if (S.mode === 'long') buildLong(S);
+  S.len = countReal(S.queue);
   S.stageStart = Object.assign({}, S.st);
   S.hist.push(snap(S, 'start'));
   return S;
 };
 
+function computeAge(S, ev) {
+  const r = STAGES[S.stage].range;
+  const prev = Math.max(r[0], S.lastAge || r[0]);
+  if (ev && ev.id === 'o_final') return Math.max(prev, S.early ? 76 : 85);
+  if (ev && EVENT_AGE[ev.id] != null) return Math.min(r[1], Math.max(prev, EVENT_AGE[ev.id]));
+  const f = S.len > 1 ? Math.min(1, S.idx / (S.len - 1)) : 1;
+  let a = Math.round(r[0] + (r[1] - r[0]) * f);
+  if (S.stage === 0) {
+    const span = Math.max(1, S.len - 2);
+    const k = Math.max(0, S.idx - 2);
+    a = Math.round(9 + 3 * (span > 1 ? Math.min(1, k / (span - 1)) : 0.5));
+  } else if (S.stage === 1) {
+    const highLeft = S.queue.indexOf('m:t_high');
+    if (highLeft >= 0) {
+      const done = Math.max(0, S.idx - 1);
+      const tot = Math.max(1, done + countReal(S.queue.slice(0, highLeft)) + 1);
+      a = Math.round(13 + 2 * Math.min(1, (done + 1) / tot));
+    } else if (S.used.t_high) {
+      const rem = countReal(S.queue);
+      a = Math.round(17 + 2 * (rem === 0 ? 1 : Math.min(1, 1 / (rem + 1))));
+      a = Math.max(17, Math.min(19, Math.max(a, prev)));
+    }
+  } else if (S.stage === 2 && S.used.y_path) {
+    const span = Math.max(1, S.len - 1);
+    const k = Math.max(0, S.idx - 1);
+    a = Math.round(21 + 13 * (span > 1 ? Math.min(1, k / (span - 1)) : 0.5));
+  } else if (S.stage === 4) {
+    if (!S.used.o_second) a = Math.min(62, Math.max(60, prev));
+    else if (!S.used.o_look) {
+      const lookIdx = S.queue.indexOf('m:o_look');
+      const rem = lookIdx >= 0 ? countReal(S.queue.slice(0, lookIdx)) : countReal(S.queue);
+      const step = Math.round((77 - Math.max(64, prev)) / Math.max(1, rem + 1));
+      a = Math.min(77, Math.max(64, prev + Math.max(1, step)));
+    }
+  }
+  return Math.min(r[1], Math.max(prev, a));
+}
+
 G.ageOf = function (S) {
+  if (S.curAge != null) return S.curAge;
   const r = STAGES[S.stage].range;
   const f = S.len > 1 ? Math.min(1, S.idx / (S.len - 1)) : 1;
   return Math.round(r[0] + (r[1] - r[0]) * f);
@@ -1250,6 +1336,22 @@ function checkCrisis(S) {
   }
 }
 
+function isPoolSlot(q) { return q === 'p' || /^p[123]+$/.test(q); }
+function slotEras(q) {
+  if (!q || q === 'p') return [1, 2, 3];
+  return q.slice(1).split('').map(Number);
+}
+function countReal(q) { return q.filter(x => x.indexOf('chk:') !== 0).length; }
+function isWorkingNow(S) {
+  if (!S.careerKey || S.careerKey === 'jobless' || S.retired) return false;
+  if (S.stage >= 3) return true;
+  if (S.careerKey === 'doctor') return !!S.used.dr_2;
+  if (S.careerKey === 'idol') return !!S.used.idol_2;
+  if (S.careerKey === 'diplomat') return !!S.used.dip_2;
+  if (S.careerKey === 'teacher') return !!S.used.tch_2;
+  return true;
+}
+
 function weightedPick(list, w) {
   let t = 0; const ws = list.map(e => { const x = w(e); t += x; return x; });
   let r = G.rng() * t;
@@ -1259,7 +1361,7 @@ function weightedPick(list, w) {
 function poolCand(S) {
   return EVENTS.filter(e => e.type === 'pool' && e.stage === S.stage && !S.used[e.id] &&
     !(DUP_OF[e.id] && DUP_OF[e.id].some(x => S.used[x])) &&
-    (!e.need || e.need.every(t => has(S, t))) && (!e.working || (S.careerKey && S.careerKey !== 'jobless' && !S.retired)));
+    (!e.need || e.need.every(t => has(S, t))) && (!e.working || isWorkingNow(S)));
 }
 function matchNeedTag(S, nt) {
   if (!nt) return null;
@@ -1276,13 +1378,47 @@ function poolWeight(S, e) {
   if (DUP_OF[e.id]) w *= 0.6;
   return w;
 }
-function drawPool(S) {
+function drawPool(S, slot) {
   if (S.stage >= 2 && S.stage <= 3 && S.st.hp <= CFG.illHp && !has(S, '큰병') && !has(S, '건강관리') && !S.used.x_ill && G.rng() < CFG.illChance) return EV.x_ill;
   const cand = poolCand(S);
   if (!cand.length) return null;
-  return weightedPick(cand, e => poolWeight(S, e));
+  const eras = slotEras(slot);
+  let pool;
+  if (S.mode === 'long') {
+    const maxEr = Math.max.apply(null, eras);
+    const upTo = cand.filter(e => (e.era || 2) <= maxEr);
+    if (upTo.length) {
+      const minEr = Math.min.apply(null, upTo.map(e => e.era || 2));
+      pool = upTo.filter(e => (e.era || 2) === minEr);
+    }
+  }
+  if (!pool || !pool.length) {
+    pool = cand.filter(e => eras.indexOf(e.era || 2) >= 0);
+  }
+  if (!pool.length) {
+    const avg = eras.reduce((a, b) => a + b, 0) / eras.length;
+    let best = 99;
+    cand.forEach(e => { const d = Math.abs((e.era || 2) - avg); if (d < best) best = d; });
+    pool = cand.filter(e => Math.abs((e.era || 2) - avg) === best);
+  }
+  return weightedPick(pool, e => poolWeight(S, e));
 }
-// 길게 모드: 비슷한 카드 묶음을 한 장으로 셌을 때 남은 공용 카드 수
+// 길게 모드: 비슷한 카드 묶음을 한 장으로 셌을 때 시기(era)별 남은 공용 카드 수
+function countPoolByEra(S) {
+  const groups = {};
+  poolCand(S).forEach(e => {
+    const k = DUP_OF[e.id] ? DUP_OF[e.id][0] : e.id;
+    (groups[k] = groups[k] || []).push(e);
+  });
+  const cnt = { 1: 0, 2: 0, 3: 0 };
+  Object.keys(groups).forEach(k => {
+    const g = groups[k];
+    const pick = g.length === 1 ? g[0] : (g.find(e => e.need) || g[Math.floor(G.rng() * g.length)]);
+    const er = pick.era || 2;
+    cnt[er] = (cnt[er] || 0) + 1;
+  });
+  return cnt;
+}
 function poolLeft(S) {
   const seen = {}; let n = 0;
   poolCand(S).forEach(e => { const k = DUP_OF[e.id] ? DUP_OF[e.id][0] : e.id; if (!seen[k]) { seen[k] = 1; n++; } });
@@ -1293,21 +1429,63 @@ function jobLeft(S) {
   if (!jk) return 0;
   return EVENTS.filter(e => e.type === 'job' && !e.star && e.job === jk && e.stage === S.stage && !S.used[e.id] && (!e.need || e.need.every(t => has(S, t)))).length;
 }
-// 고정 카드 사이사이에 공용 카드 자리를 고르게 끼워 넣기
-function spread(base, n) {
-  // 고정 카드 뒤마다 생기는 빈자리에 공용 카드를 고르게 나누어 넣어요 (첫 카드는 그대로 맨 앞)
-  const gaps = base.map(() => 0);
-  for (let i = 0; i < n; i++) gaps[Math.floor(i * base.length / n) % base.length]++;
-  const out = [];
-  base.forEach((q, i) => { out.push(q); for (let k = 0; k < gaps[i]; k++) out.push('p'); });
-  return out;
-}
+function rep(v, n) { const a = []; for (let i = 0; i < n; i++) a.push(v); return a; }
 function buildLong(S) {
-  let base = PLANS[S.stage].filter(q => q !== 'p');
-  if (S.stage === 3) { const nj = Math.max(4, jobLeft(S)); base = base.filter(q => q !== 'j'); base.splice(0, 0, 'j'); for (let i = 1; i < nj; i++) base.push('j'); }
-  const np = S.stage === 2 ? 0 : poolLeft(S);
-  S.queue = spread(base, np);
-  S.len = S.queue.length;
+  const c = S.stage === 2 ? { 1: 0, 2: 0, 3: 0 } : countPoolByEra(S);
+  let q = [];
+  if (S.stage === 0) {
+    q = ['m:c_kinder', 'm:c_start'].concat(rep('p1', c[1]), rep('p2', c[2]), rep('p3', c[3]));
+  } else if (S.stage === 1) {
+    q = ['m:t_mid'].concat(rep('p1', c[1]), ['m:t_after'], rep('p2', c[2]), ['m:t_high'], rep('p3', c[3]));
+  } else if (S.stage === 2) {
+    q = ['m:y_path'];
+  } else if (S.stage === 3) {
+    const nj = Math.max(4, jobLeft(S));
+    const p2a = Math.ceil(c[2] / 2), p2b = c[2] - p2a;
+    const p3a = Math.floor(c[3] / 2), p3b = c[3] - p3a;
+    const tailJobs = rep('j', Math.max(1, nj - 3));
+    q = ['j'].concat(
+      rep('p1', c[1]),
+      ['chk:m_love', 'chk:star_early', 'm:m_lotto', 'j'],
+      rep('p2', p2a),
+      ['j'],
+      rep('p2', p2b),
+      ['chk:star'],
+      rep('p3', p3a),
+      tailJobs,
+      rep('p3', p3b)
+    );
+  } else if (S.stage === 4) {
+    q = ['j', 'm:o_second'].concat(rep('p1', c[1]), rep('p2', c[2]), rep('p3', c[3]), ['m:o_look', 'm:o_final']);
+  }
+  S.queue = q;
+  S.len = countReal(S.queue);
+}
+function insertPoolSlot(S, slot) {
+  const er = slotEras(slot)[0];
+  if (S.stage === 4) {
+    let pos = S.queue.indexOf('m:o_look');
+    if (pos < 0) pos = S.queue.indexOf('m:o_final');
+    if (pos < 0) pos = S.queue.length;
+    S.queue.splice(pos, 0, slot);
+    return;
+  }
+  if (S.stage === 1 && er <= 2) {
+    const hi = S.queue.indexOf('m:t_high');
+    if (hi >= 0) { S.queue.splice(hi, 0, slot); return; }
+  }
+  if (S.stage === 3 && er === 1) {
+    let pos = S.queue.indexOf('chk:m_love');
+    if (pos < 0) pos = S.queue.indexOf('m:m_lotto');
+    if (pos >= 0) { S.queue.splice(pos, 0, slot); return; }
+  }
+  for (let i = 0; i < S.queue.length; i++) {
+    if (isPoolSlot(S.queue[i]) && slotEras(S.queue[i])[0] > er) {
+      S.queue.splice(i, 0, slot);
+      return;
+    }
+  }
+  S.queue.push(slot);
 }
 G.DUPS = DUPS;
 function drawJob(S) {
@@ -1336,9 +1514,6 @@ G.nextEvent = function (S) {
         S.links.push({ seed: '소중히 가꿔 온 관계', fruit: EV.y_love.title });
         continue;
       }
-      if (S.stage === 3 && has(S, '천천히') && !has(S, '결혼') && !S.used.m_love && S.st.rel >= CFG.loveRel) {
-        S.queue.push('m:m_love'); S.len++; continue;
-      }
       if (S.stage === 3 && has(S, '자녀') && !S.childDone && S.st.rel >= CFG.childRel) {
         S.childDone = true; S.queue.push('m:m_child'); S.len++;
         S.links.push({ seed: '함께 꾸린 가정', fruit: EV.m_child.title });
@@ -1347,7 +1522,7 @@ G.nextEvent = function (S) {
       if (S.stage === 3 && has(S, '결혼') && !S.apartDone && (S.st.rel <= CFG.apartRel || (S.relAtMarry != null && S.relAtMarry - S.st.rel >= CFG.apartDrop))) {
         S.apartDone = true; S.queue.push('m:m_apart'); S.len++; continue;
       }
-      if (S.stage === 3 && !S.starDone && starReady(S)) {
+      if (S.stage === 3 && !S.starDone && !EARLY_STAR_CAREERS[S.careerKey] && starReady(S)) {
         S.starDone = true; S.queue.push('m:' + STAR_OF[S.careerKey]); S.len++;
         S.links.push({ seed: '성실하게 쌓아 온 직업 생활', fruit: EV[STAR_OF[S.careerKey]].title });
         continue;
@@ -1360,16 +1535,39 @@ G.nextEvent = function (S) {
     }
     const q = S.queue.shift();
     let ev = null;
-    if (q === 'p') { if (S.skipPool > 0) { S.skipPool--; continue; } ev = drawPool(S); }
-    else if (q === 'j') { ev = drawJob(S) || drawPool(S); }
-    else if (q.indexOf('m:') === 0) {
+    if (q === 'chk:m_love') {
+      if (S.stage === 3 && has(S, '천천히') && !has(S, '결혼') && !S.used.m_love && S.st.rel >= CFG.loveRel) {
+        ev = EV.m_love; S.len++;
+      } else continue;
+    } else if (q === 'chk:star_early') {
+      if (S.stage === 3 && EARLY_STAR_CAREERS[S.careerKey] && !S.starDone) {
+        S.starDone = true;
+        if (starReady(S)) {
+          ev = EV[STAR_OF[S.careerKey]]; S.len++;
+          S.links.push({ seed: '성실하게 쌓아 온 직업 생활', fruit: ev.title });
+        } else continue;
+      } else continue;
+    } else if (q === 'chk:star') {
+      if (S.stage === 3 && !EARLY_STAR_CAREERS[S.careerKey] && !S.starDone && starReady(S)) {
+        S.starDone = true;
+        ev = EV[STAR_OF[S.careerKey]]; S.len++;
+        S.links.push({ seed: '성실하게 쌓아 온 직업 생활', fruit: ev.title });
+      } else continue;
+    } else if (isPoolSlot(q)) {
+      if (S.skipPool > 0) { S.skipPool--; continue; }
+      ev = drawPool(S, q);
+    } else if (q === 'j') {
+      ev = drawJob(S) || drawPool(S, 'p');
+    } else if (q.indexOf('m:') === 0) {
       const id = q.slice(2);
       if (id === 'o_look' && S.st.hp <= CFG.earlyEndHp) { S.early = true; continue; }
       ev = EV[id];
     } else if (q.indexOf('c:') === 0) ev = EV['cr_' + q.slice(2)];
-    if (!ev) { if (S.mode === 'long' && (q === 'p' || q === 'j')) S.len = Math.max(S.idx + 1, S.len - 1); continue; }
+    if (!ev) { if (S.mode === 'long' && (isPoolSlot(q) || q === 'j')) S.len = Math.max(S.idx + 1, S.len - 1); continue; }
     S.used[ev.id] = true; S.curId = ev.id;
     if (S.idx >= S.len) S.len = S.idx + 1;
+    S.curAge = computeAge(S, ev);
+    S.lastAge = S.curAge;
     S.curRec = Math.floor(G.rng() * 2);
     if (ev.need) S.links.push({ seed: TAGS[ev.need[0]], fruit: ev.title });
     return ev;
@@ -1498,15 +1696,18 @@ G.choose = function (S, ev, idx) {
       S.careerKey = nextCareer;
       if (ev.id === 'y_path') {
         S.startCareer = nextCareer;
-        const n = { office: 3, doctor: 3, jobless: 2, athlete: 3, idol: 3, diplomat: 3, investor: 3, teacher: 3, creator: 3 }[nextCareer] || 3;
         if (S.mode === 'long') {
-          const np = poolLeft(S), q = [];
-          for (let i = 0; i < Math.max(n, np); i++) { if (i < n) q.push('j'); if (i < np) q.push('p'); }
-          S.queue = S.queue.concat(q); S.len = S.idx + 1 + S.queue.length;
+          const c = countPoolByEra(S);
+          const q = nextCareer === 'jobless'
+            ? ['j'].concat(rep('p1', c[1]), ['j'], rep('p2', c[2]), rep('p3', c[3]))
+            : ['j'].concat(rep('p1', c[1]), ['j'], rep('p2', c[2]), ['j'], rep('p3', c[3]));
+          S.queue = S.queue.concat(q); S.len = S.idx + 1 + countReal(S.queue);
         } else {
-          for (let i = 0; i < n; i++) S.queue.push('j');
-          for (let i = 0; i < 4 - n; i++) S.queue.push('p');
-          S.len = 5;
+          const q = nextCareer === 'jobless'
+            ? ['j', 'p1', 'j', 'p2', 'p3']
+            : ['j', 'p1', 'j', 'p23', 'j'];
+          S.queue = S.queue.concat(q);
+          S.len = S.idx + 1 + countReal(S.queue);
         }
       }
     }
@@ -1518,9 +1719,23 @@ G.choose = function (S, ev, idx) {
     S.crisis.left--;
     if (S.st[S.crisis.stat] >= CFG.crisisClear || S.crisis.left <= 0) S.crisis = null;
   }
-  if (S.mode === 'long' && S.stage <= 4) {   // 새로 열린 연결 카드가 있으면 자리를 더 만들어요
-    const pend = S.queue.filter(q => q === 'p').length - (S.skipPool || 0), left = poolLeft(S);
-    for (let i = pend; i < left; i++) { S.queue.push('p'); S.len++; }
+  if (S.mode === 'long' && S.stage <= 4) {   // 새로 열린 연결 카드가 있으면 시기(era)에 맞춰 자리를 더 만들어요
+    const pend = S.queue.filter(isPoolSlot).length - (S.skipPool || 0), left = poolLeft(S);
+    if (left > pend) {
+      const c = countPoolByEra(S);
+      const have = { 1: 0, 2: 0, 3: 0 };
+      S.queue.forEach(q => { if (isPoolSlot(q)) { const er = slotEras(q)[0]; have[er] = (have[er] || 0) + 1; } });
+      let needAdd = left - pend;
+      [1, 2, 3].forEach(er => {
+        while (needAdd > 0 && (c[er] || 0) > (have[er] || 0)) {
+          insertPoolSlot(S, 'p' + er); have[er]++; needAdd--; S.len++;
+        }
+      });
+      while (needAdd > 0) {
+        const er = [1, 2, 3].find(k => (c[k] || 0) > 0) || 2;
+        insertPoolSlot(S, 'p' + er); needAdd--; S.len++;
+      }
+    }
   }
   if (has(S, '행운의주인공') && !S.winShown) { S.winShown = true; S.queue.unshift('m:m_lotto_win'); }
   S.curId = null; S.idx++;
@@ -1556,11 +1771,19 @@ G.endStage = function (S) {
 };
 
 G.beginStage = function (S) {
-  S.stage++; S.stageStart = Object.assign({}, S.st); S.idx = 0; S.len = PLAN_LEN[S.stage];
+  S.stage++; S.stageStart = Object.assign({}, S.st); S.idx = 0;
+  S.curAge = STAGES[S.stage].range[0]; S.lastAge = STAGES[S.stage].range[0];
   S.queue = PLANS[S.stage].slice(); S.phase = 'play'; S.summary = null;
   if (S.mode === 'long') buildLong(S);
+  S.len = countReal(S.queue);
+  if (S.stage === 3 && has(S, '천천히') && !has(S, '결혼') && !S.used.m_love && S.st.rel >= CFG.loveRel) {
+    S.queue.unshift('m:m_love'); S.len++;
+  }
   if (S.later && S.later.length) { S.later.forEach(id => { S.queue.unshift('m:' + id); S.len++; }); S.later = []; }
-  if (S.stage === 4 && has(S, '자녀')) { S.queue.splice(1, 0, 'm:o_kids'); S.len++; }
+  if (S.stage === 4 && has(S, '자녀')) {
+    const pos = S.queue.indexOf('m:o_second');
+    S.queue.splice(pos >= 0 ? pos + 1 : 1, 0, 'm:o_kids'); S.len++;
+  }
   checkCrisis(S);
 };
 
