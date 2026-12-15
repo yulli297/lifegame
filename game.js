@@ -1231,6 +1231,7 @@ const MID_JOB_SEQ = {
   crt_m1: 1, crt_m2: 2, crt_m4: 3, crt_m3: 4
 };
 const WORKING_IDS = { y_payday: 1, y_wlb: 1, y_travel: 1 };
+const WLB_CAREERS = { office: 1, diplomat: 1, investor: 1, teacher: 1 };
 const EARLY_STAR_CAREERS = { athlete: 1, idol: 1 };
 const EVENT_AGE = {
   c_kinder: 7, c_start: 8,
@@ -1245,6 +1246,7 @@ EVENTS.forEach(e => {
   if (EVENT_ERA[e.id]) e.era = EVENT_ERA[e.id];
   if (MID_JOB_SEQ[e.id] && !e.seq) e.seq = MID_JOB_SEQ[e.id];
   if (WORKING_IDS[e.id]) e.working = true;
+  if (e.id === 'y_wlb') e.wlbOnly = true;
 });
 for (const id in GOOD) GOOD[id].forEach(i => { if (EV[id] && EV[id].choices[i]) EV[id].choices[i].g = 1; });
 EVENTS.forEach(e => { if (e.type === 'job') e.choices.forEach(x => { if (x.needTag) x.g = 1; }); });
@@ -1345,7 +1347,8 @@ function countReal(q) { return q.filter(x => x.indexOf('chk:') !== 0).length; }
 function isWorkingNow(S) {
   if (!S.careerKey || S.careerKey === 'jobless' || S.retired) return false;
   if (S.stage >= 3) return true;
-  if (S.careerKey === 'doctor') return !!S.used.dr_2;
+  if (S.used.jl_2) return true;
+  if (S.careerKey === 'doctor') return !!S.used.dr_3;
   if (S.careerKey === 'idol') return !!S.used.idol_2;
   if (S.careerKey === 'diplomat') return !!S.used.dip_2;
   if (S.careerKey === 'teacher') return !!S.used.tch_2;
@@ -1361,7 +1364,9 @@ function weightedPick(list, w) {
 function poolCand(S) {
   return EVENTS.filter(e => e.type === 'pool' && e.stage === S.stage && !S.used[e.id] &&
     !(DUP_OF[e.id] && DUP_OF[e.id].some(x => S.used[x])) &&
-    (!e.need || e.need.every(t => has(S, t))) && (!e.working || isWorkingNow(S)));
+    (!e.need || e.need.every(t => has(S, t))) &&
+    (!e.working || isWorkingNow(S)) &&
+    (!e.wlbOnly || WLB_CAREERS[S.careerKey]));
 }
 function matchNeedTag(S, nt) {
   if (!nt) return null;
@@ -1606,10 +1611,10 @@ function jl2Choices(S) {
   return [
     { t: '정직상사(회사원) — 배운 것을 믿고 당당하게 출근한다', fx: { kn: 3, hap: 3, mo: 2 }, r: '긴 준비 끝에 정직상사에서 일을 시작했어요.', setCareer: 'office', tag: ['구직경험'], k: '취업 준비 끝에 회사원으로 일을 시작했어요', g: 1 },
     { t: '1인 영상 크리에이터 도전 — 준비하던 시간을 살려 나만의 영상 채널을 연다', fx: { hap: 4, kn: 2 }, r: '준비하던 시간을 살려 나만의 채널 \'반짝일상\'을 열었어요!', setCareer: 'creator', tag: ['구직경험'], k: '취업 준비 끝에 영상 크리에이터에 도전했어요', g: 1 },
-    { t: '꿈의 직업 한 번 더 도전 — 아깝게 놓쳤던 ' + dreamName + '에 다시 도전한다 (성공 60%)', fx: { hap: 2 }, r: '', tag: ['구직경험'], g: 1,
+    { t: '꿈의 직업 한 번 더 도전 — ' + dreamName + '에 다시 도전한다 (성공 60%)', fx: { hap: 2 }, r: '', tag: ['구직경험'], g: 1,
       ch: { p: 0.6, src: 'effort',
         ok: { fx: { hap: 6, kn: 3 }, setCareer: dreamKey, r: '끝까지 포기하지 않은 덕분에 ' + dreamName + '의 길이 극적으로 열렸어요!', banner: '🎉 ' + dreamName + ' 도전 성공!', k: '포기하지 않고 재도전해 ' + dreamName + '이(가) 되었어요' },
-        ng: { fx: { kn: 4, hap: 2, mo: 1 }, setCareer: 'office', r: '아쉽게 ' + dreamName + ' 문턱은 넘지 못했지만, 값진 경험을 안고 정직상사에 입사했어요.', banner: '💼 정직상사에서 새 출발!', k: '꿈의 직업에 재도전한 경험을 안고 정직상사에 입사했어요' } } }
+        ng: { fx: { kn: 4, hap: 2, mo: 1 }, setCareer: 'office', r: '아쉽게 ' + dreamName + ' 문턱은 넘지 못했지만, 값진 경험을 안고 정직상사(회사원)에 입사했어요.', banner: '😥 ' + dreamName + ' 도전은 아쉽지만, 회사원으로 새 출발!', k: '꿈의 직업에 재도전한 경험을 안고 정직상사에 입사했어요' } } }
   ];
 }
 
@@ -1629,7 +1634,7 @@ G.getChoices = function (S, ev) {
     return y;
   });
   if (out.every(x => x.locked)) { out[0] = Object.assign({}, out[0], { locked: false }); }
-  if (S.crisis && ev.type !== 'crisis' && S.st[S.crisis.stat] < CFG.crisisClear) {
+  if (S.crisis && ev.type !== 'crisis' && !ev.dyn && S.st[S.crisis.stat] < CFG.crisisClear) {
     const v = REC[S.crisis.stat][S.curRec % 2];
     out.push({ t: v.t, fx: v.fx, r: v.r, rec: true, stat: S.crisis.stat });
   }
@@ -1695,7 +1700,7 @@ G.choose = function (S, ev, idx) {
       S.queue.unshift('m:o_second_result'); S.len++;
     }
     if (nextCareer) {
-      if (S.careerKey === 'jobless' && nextCareer !== 'jobless') out.newJob = CAREERS[nextCareer].name;
+      if (S.careerKey === 'jobless' && nextCareer !== 'jobless' && !(out.tried && !out.success)) out.newJob = CAREERS[nextCareer].name;
       S.careerKey = nextCareer;
       if (ev.id === 'y_path') {
         S.startCareer = nextCareer;
@@ -1774,6 +1779,7 @@ G.endStage = function (S) {
 };
 
 G.beginStage = function (S) {
+  if (S.stage >= STAGES.length - 1) return;
   S.stage++; S.stageStart = Object.assign({}, S.st); S.idx = 0;
   S.curAge = STAGES[S.stage].range[0]; S.lastAge = STAGES[S.stage].range[0];
   S.queue = PLANS[S.stage].slice(); S.phase = 'play'; S.summary = null;
