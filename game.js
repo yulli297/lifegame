@@ -85,17 +85,17 @@ const TAGS = {
 const CAREERS = {
   office: { name: '회사원', ready: true, req: S => S.st.kn >= 40,
     pick: '회사원 — 정직상사에서 일해요. 안정적이지만 바쁜 날도 많아요.', fx: { mo: 2 } },
-  doctor: { name: '의사', ready: true, req: S => S.sc.study >= 4 && S.sc.care >= 1 && S.st.kn >= 60,
+  doctor: { name: '의사', ready: true, req: S => S.sc.study >= 3 && S.sc.care >= 1 && S.st.kn >= 58,
     pick: '의사 — 사람을 돌보는 보람이 커요. 하지만 오래 공부해야 하고 그동안 돈을 벌 수 없어요.', fx: { kn: 2 } },
-  athlete: { name: '야구선수', ready: true, req: S => S.sc.sport >= 3 && S.st.hp >= 58,
+  athlete: { name: '야구선수', ready: true, req: S => S.sc.sport >= 3 && S.st.hp >= 55,
     pick: '야구선수 — 용기 야구단에 들어가요. 처음엔 2군에서 적은 월급으로 훈련해요.', fx: { hp: 2 } },
   idol: { name: '아이돌', ready: true, req: S => S.sc.art >= 3 && S.sc.social >= 1 && S.st.hp >= 45,
     pick: '아이돌 — 기획사 연습생이 돼요. 데뷔 전까지는 돈을 벌 수 없어요.', fx: { hap: 2 } },
-  diplomat: { name: '외교관', ready: true, req: S => S.sc.study >= 3 && S.sc.social >= 2 && S.st.kn >= 58,
+  diplomat: { name: '외교관', ready: true, req: S => S.sc.study >= 3 && S.sc.social >= 1 && S.st.kn >= 55,
     pick: '외교관 — 나라를 대표해 일해요. 가족과 멀리 지낼 때가 많아요.', fx: { kn: 2 } },
-  investor: { name: '투자전문가', ready: true, req: S => S.sc.econ >= 3 && S.st.kn >= 52,
+  investor: { name: '투자전문가', ready: true, req: S => S.sc.econ >= 2 && S.st.kn >= 50,
     pick: '투자전문가 — 경제를 깊이 공부해 투자해요. 원칙과 책임이 중요해요.', fx: { kn: 2 } },
-  teacher: { name: '교사', ready: true, req: S => S.sc.care >= 3 && S.st.kn >= 50,
+  teacher: { name: '교사', ready: true, req: S => S.sc.care >= 2 && S.st.kn >= 52,
     pick: '교사 — 아이들을 가르쳐요. 돈보다 보람이 큰 일이에요.', fx: { rel: 2 } },
   creator: { name: '영상 크리에이터', ready: true, req: S => S.sc.art >= 3 && S.st.kn >= 48,
     pick: '영상 크리에이터 — 나만의 영상 채널 \'반짝일상\'을 운영해요. 인기만큼 책임도 크고, 수입이 들쭉날쭉할 때도 있어요.', fx: { hap: 2 } }
@@ -645,38 +645,38 @@ E('c_allow', 0, 'pool', '첫 용돈 기입장', '부모님이 용돈 기입장�
   c('반은 저금하고 반은 친구 생일 선물에 쓴다', { rel: 3, mo: 2, hap: 1 }, '선물을 받은 친구의 환한 얼굴이 오래 기억에 남았어요.')
 ]),
 E('c_kinder', 0, 'must', '일곱 살, 유치원 고르기', '일곱 살이 되었어요. 부모님이 여러 유치원을 둘러보시고 "너는 어디가 좋아?" 하고 물어보셨어요.', [
-  c('영어로 노래하고 노는 영어 유치원', { kn: 5, hap: 1, mo: -4 }, '영어 노래를 흥얼거리는 아이가 되었어요. 학비는 조금 부담이 되었어요.', { tag: ['외국어'], acad: true }),
-  c('매일 숲에서 뛰노는 숲 유치원', { hp: 5, hap: 4, mo: -1 }, '나뭇잎과 개구리가 친구가 된 시간이었어요.', { tag: ['자연'] }),
-  c('집 앞 동네 유치원, 동네 친구들과 함께', { rel: 5, hap: 3 }, '동네 놀이터에서 매일 함께 노는 친한 친구들이 생겼어요.', { tag: ['동네친구'] })
+  c('영어로 노래하고 노는 영어 유치원', { kn: 5, hap: 1, mo: -4 }, '영어 노래를 흥얼거리는 아이가 되었어요. 학비는 조금 부담이 되었어요.', { sc: { study: 1 }, tag: ['외국어'], acad: true }),
+  c('매일 숲에서 뛰노는 숲 유치원', { hp: 5, hap: 4, mo: -1 }, '나뭇잎과 개구리가 친구가 된 시간이었어요.', { sc: { sport: 1 }, tag: ['자연'] }),
+  c('집 앞 동네 유치원, 동네 친구들과 함께', { rel: 5, hap: 3 }, '동네 놀이터에서 매일 함께 노는 친한 친구들이 생겼어요.', { sc: { social: 1 }, tag: ['동네친구'] })
 ]),
 E('c_weekend', 0, 'pool', '주말 나들이', '부모님이 "이번 주말에 어디 가 볼까?" 하고 물어보셨어요.', [
-  c('과학관 어린이 실험 교실', { kn: 5, hap: 2, mo: -1 }, '"왜 그럴까?" 궁금한 게 점점 많아졌어요.', { tag: ['호기심'] }),
-  c('미술관 어린이 그림 교실', { hap: 5, kn: 1, mo: -1 }, '내 그림이 벽에 걸려 어깨가 으쓱했어요.', { tag: ['예술'] }),
-  c('동네 도서관 이야기 시간 (무료)', { kn: 4, hap: 2 }, '사서 선생님이 읽어 주는 이야기에 푹 빠졌어요.', { tag: ['독서'] }),
-  c('집에서 가족과 함께 요리하기', { rel: 5, hap: 3 }, '조금 탔지만 세상에서 제일 맛있는 부침개였어요.', { tag: ['가족시간'] })
+  c('과학관 어린이 실험 교실', { kn: 5, hap: 2, mo: -1 }, '"왜 그럴까?" 궁금한 게 점점 많아졌어요.', { sc: { study: 1 }, tag: ['호기심'] }),
+  c('미술관 어린이 그림 교실', { hap: 5, kn: 1, mo: -1 }, '내 그림이 벽에 걸려 어깨가 으쓱했어요.', { sc: { art: 1 }, tag: ['예술'] }),
+  c('동네 도서관 이야기 시간 (무료)', { kn: 4, hap: 2 }, '사서 선생님이 읽어 주는 이야기에 푹 빠졌어요.', { sc: { study: 1 }, tag: ['독서'] }),
+  c('집에서 가족과 함께 요리하기', { rel: 5, hap: 3 }, '조금 탔지만 세상에서 제일 맛있는 부침개였어요.', { sc: { care: 1 }, tag: ['가족시간'] })
 ]),
 E('c_academy', 0, 'pool', '학교 끝나고 다닐 곳', '친구들이 하나둘 학원에 다니기 시작했어요. 부모님이 하나 골라 보라고 하셨어요.', [
-  c('영어 학원', { kn: 5, hap: -2, mo: -3 }, '단어 시험이 힘들었지만 영어가 조금씩 들리기 시작했어요.', { tag: ['외국어'], acad: true }),
-  c('독서 논술 학원', { kn: 5, hap: -1, mo: -3 }, '책을 읽고 내 생각을 쓰는 힘이 자랐어요.', { tag: ['독서'], acad: true }),
-  c('태권도나 수영', { hp: 6, hap: 1, mo: -3 }, '몸이 튼튼해지고 자신감이 생겼어요.', { tag: ['운동습관'], acad: true }),
-  c('피아노나 미술 학원', { hap: 4, kn: 2, mo: -3 }, '손끝에서 음악과 그림이 피어났어요.', { tag: ['예술', '피아노'], acad: true }),
-  c('학원 대신 놀이터에서 친구들과', { rel: 5, hap: 4, kn: -1 }, '해 질 녘까지 술래잡기를 하며 친구가 많아졌어요.', { tag: ['동네친구'] })
+  c('영어 학원', { kn: 5, hap: -2, mo: -3 }, '단어 시험이 힘들었지만 영어가 조금씩 들리기 시작했어요.', { sc: { study: 1 }, tag: ['외국어'], acad: true }),
+  c('독서 논술 학원', { kn: 5, hap: -1, mo: -3 }, '책을 읽고 내 생각을 쓰는 힘이 자랐어요.', { sc: { study: 1 }, tag: ['독서'], acad: true }),
+  c('태권도나 수영', { hp: 6, hap: 1, mo: -3 }, '몸이 튼튼해지고 자신감이 생겼어요.', { sc: { sport: 1 }, tag: ['운동습관'], acad: true }),
+  c('피아노나 미술 학원', { hap: 4, kn: 2, mo: -3 }, '손끝에서 음악과 그림이 피어났어요.', { sc: { art: 1 }, tag: ['예술', '피아노'], acad: true }),
+  c('학원 대신 놀이터에서 친구들과', { rel: 5, hap: 4, kn: -1 }, '해 질 녘까지 술래잡기를 하며 친구가 많아졌어요.', { sc: { social: 1 }, tag: ['동네친구'] })
 ]),
 E('c_camp', 0, 'pool', '여름방학 프로그램', '방학을 앞두고 부모님이 여러 프로그램 안내문을 보여 주셨어요.', [
-  c('어린이 영어 캠프', { kn: 5, hap: 1, mo: -4 }, '외국인 선생님과 하이파이브를 하며 영어가 친근해졌어요.', { tag: ['외국어'], acad: true }),
-  c('농촌 체험 마을에서 일주일', { hp: 4, hap: 4, mo: -2 }, '감자를 캐고 송아지에게 우유를 주었어요.', { tag: ['자연'] }),
-  c('시골 할머니 댁에서 한 달', { rel: 6, hap: 3 }, '할머니의 옛날이야기를 들으며 잠드는 밤이 좋았어요.', { tag: ['가족시간'] }),
-  c('동네 도서관 여름 독서 교실 (무료)', { kn: 5, hap: 1 }, '방학 동안 읽은 책이 스무 권이 넘었어요.', { tag: ['독서'] })
+  c('어린이 영어 캠프', { kn: 5, hap: 1, mo: -4 }, '외국인 선생님과 하이파이브를 하며 영어가 친근해졌어요.', { sc: { study: 1 }, tag: ['외국어'], acad: true }),
+  c('농촌 체험 마을에서 일주일', { hp: 4, hap: 4, mo: -2 }, '감자를 캐고 송아지에게 우유를 주었어요.', { sc: { sport: 1 }, tag: ['자연'] }),
+  c('시골 할머니 댁에서 한 달', { rel: 6, hap: 3 }, '할머니의 옛날이야기를 들으며 잠드는 밤이 좋았어요.', { sc: { care: 1 }, tag: ['가족시간'] }),
+  c('동네 도서관 여름 독서 교실 (무료)', { kn: 5, hap: 1 }, '방학 동안 읽은 책이 스무 권이 넘었어요.', { sc: { study: 1 }, tag: ['독서'] })
 ]),
 E('c_piano', 0, 'pool', '피아노가 하기 싫어진 날', '같은 곡만 몇 주째 연습하고 있어요. 오늘은 정말 학원에 가기 싫어요.', [
-  c('힘들어도 한 곡을 끝까지 쳐 본다', { kn: 4, hap: 2, hp: -1 }, '마지막 음을 치는 순간, 해냈다는 기쁨이 밀려왔어요.', { tag: ['성실'] }),
+  c('힘들어도 한 곡을 끝까지 쳐 본다', { kn: 4, hap: 2, hp: -1 }, '마지막 음을 치는 순간, 해냈다는 기쁨이 밀려왔어요.', { sc: { art: 1 }, tag: ['성실'] }),
   c('부모님께 솔직하게 말하고 잠시 쉬어 간다', { hap: 5, rel: 3 }, '부모님이 "말해 줘서 고마워"라며 안아 주셨어요.'),
   c('부모님 몰래 학원을 빼먹는다', { hap: 4, rel: -4 }, '놀이터에서 놀았지만 마음 한구석이 계속 찜찜했어요.', { tag: ['약속어김'] })
 ], { need: ['피아노'] }),
 E('c_busy', 0, 'pool', '너무 바쁜 하루', '학원을 마치고 나면 저녁 8시. 놀 시간이 하나도 없어 자꾸 피곤해요.', [
   c('부모님께 힘들다고 솔직하게 이야기한다', { hap: 6, hp: 3, rel: 2 }, '함께 이야기해서 학원을 하나 줄이기로 했어요.'),
-  c('꾹 참고 다 다닌다', { kn: 5, hp: -4, hap: -4 }, '배운 건 많았지만 밤늦게까지 숙제하는 날이 늘었어요.', { tag: ['밤샘습관'] }),
-  c('하나를 줄이고 그 시간에 친구와 논다', { rel: 5, hap: 5, kn: -1 }, '오랜만에 친구와 실컷 웃었어요.', { tag: ['동네친구'] })
+  c('꾹 참고 다 다닌다', { kn: 5, hp: -4, hap: -4 }, '배운 건 많았지만 밤늦게까지 숙제하는 날이 늘었어요.', { sc: { study: 1 }, tag: ['밤샘습관'] }),
+  c('하나를 줄이고 그 시간에 친구와 논다', { rel: 5, hap: 5, kn: -1 }, '오랜만에 친구와 실컷 웃었어요.', { sc: { social: 1 }, tag: ['동네친구'] })
 ], { need: ['바쁜아이'] }),
 E('c_vacation', 0, 'pool', '여름방학', '어느덧 초등학생의 마지막 여름방학이 시작됐어요. 무엇을 하며 보낼까요?', [
   c('도서관에서 읽고 싶던 책을 실컷 읽는다', { kn: 6, hap: 1, hp: -1 }, '책 속 세상을 여행한 방학이었어요.', { sc: { study: 1 }, tag: ['독서', '호기심'] }),
@@ -1594,12 +1594,12 @@ function careerChoices(S) {
 
 function closestDreamCareer(S) {
   const gaps = [
-    { key: 'doctor', gap: Math.max(0, 4 - S.sc.study) * 15 + Math.max(0, 1 - S.sc.care) * 15 + Math.max(0, 60 - S.st.kn) },
-    { key: 'athlete', gap: Math.max(0, 3 - S.sc.sport) * 15 + Math.max(0, 58 - S.st.hp) },
+    { key: 'doctor', gap: Math.max(0, 3 - S.sc.study) * 15 + Math.max(0, 1 - S.sc.care) * 15 + Math.max(0, 58 - S.st.kn) },
+    { key: 'athlete', gap: Math.max(0, 3 - S.sc.sport) * 15 + Math.max(0, 55 - S.st.hp) },
     { key: 'idol', gap: Math.max(0, 3 - S.sc.art) * 15 + Math.max(0, 1 - S.sc.social) * 15 + Math.max(0, 45 - S.st.hp) },
-    { key: 'diplomat', gap: Math.max(0, 3 - S.sc.study) * 15 + Math.max(0, 2 - S.sc.social) * 15 + Math.max(0, 58 - S.st.kn) },
-    { key: 'investor', gap: Math.max(0, 3 - S.sc.econ) * 15 + Math.max(0, 52 - S.st.kn) },
-    { key: 'teacher', gap: Math.max(0, 3 - S.sc.care) * 15 + Math.max(0, 50 - S.st.kn) }
+    { key: 'diplomat', gap: Math.max(0, 3 - S.sc.study) * 15 + Math.max(0, 1 - S.sc.social) * 15 + Math.max(0, 55 - S.st.kn) },
+    { key: 'investor', gap: Math.max(0, 2 - S.sc.econ) * 15 + Math.max(0, 50 - S.st.kn) },
+    { key: 'teacher', gap: Math.max(0, 2 - S.sc.care) * 15 + Math.max(0, 52 - S.st.kn) }
   ];
   const locked = gaps.filter(x => !CAREERS[x.key].req(S)).sort((a, b) => a.gap - b.gap);
   return (locked[0] || gaps.sort((a, b) => a.gap - b.gap)[0]).key;
